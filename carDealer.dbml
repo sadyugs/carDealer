@@ -1,0 +1,44 @@
+Table Customers {
+  CustomerID INT [pk, not null]
+  customer_name VARCHAR(50) [not null]
+  driver_license VARCHAR(20) [unique, not null]
+}
+
+Table Cars {
+  CarID INT [pk, not null]
+  make VARCHAR(30) [not null]
+  model VARCHAR(30) [not null]
+  model_year INT [not null]
+  mileage INT [not null]
+  asking_price DECIMAL(10,2) [not null]
+}
+
+Table Salespeople {
+  SalespersonID INT [pk, not null]
+  salesperson_name VARCHAR(50) [not null]
+}
+
+Table Test_Drives {
+  CustomerID INT [not null]
+  CarID INT [not null]
+  drive_date DATE [not null]
+  
+  indexes {
+    (CustomerID, CarID, drive_date) [pk]
+  }
+}
+
+Table Sales {
+  SaleID INT [pk, not null]
+  CustomerID INT [not null]
+  CarID INT [not null, unique]
+  SalespersonID INT [not null]
+  sale_date DATE [not null]
+  sale_price DECIMAL(10,2) [not null]
+}
+
+Ref: Test_Drives.CustomerID > Customers.CustomerID
+Ref: Test_Drives.CarID > Cars.CarID
+Ref: Sales.CustomerID > Customers.CustomerID
+Ref: Cars.CarID - Sales.CarID
+Ref: Sales.SalespersonID > Salespeople.SalespersonID
